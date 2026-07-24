@@ -2,23 +2,58 @@ import { useState } from "react";
 
 function AddTask({ addTask }) {
   const [text, setText] = useState("");
+  const [priority, setPriority] = useState("Medium");
 
-  const handleSubmit = () => {
-    addTask(text);
+  const handleSubmit = (event) => {
+    event.preventDefault();
+
+    if (!text.trim()) return;
+
+    addTask(text, priority);
+
     setText("");
+    setPriority("Medium");
   };
 
   return (
-    <div className="add-task">
+    <form
+      className="add-task"
+      onSubmit={handleSubmit}
+    >
+
       <input
         type="text"
-        placeholder="Enter Task..."
+        placeholder="Enter a task..."
         value={text}
-        onChange={(e) => setText(e.target.value)}
+        onChange={(event) =>
+          setText(event.target.value)
+        }
       />
 
-      <button onClick={handleSubmit}>Add</button>
-    </div>
+      <select
+        value={priority}
+        onChange={(event) =>
+          setPriority(event.target.value)
+        }
+      >
+        <option value="High">
+          High
+        </option>
+
+        <option value="Medium">
+          Medium
+        </option>
+
+        <option value="Low">
+          Low
+        </option>
+      </select>
+
+      <button type="submit">
+        Add Task
+      </button>
+
+    </form>
   );
 }
 

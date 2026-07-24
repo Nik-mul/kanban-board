@@ -1,53 +1,199 @@
-body{
-  margin:0;
-  font-family:Arial;
-  background:#abababb2;
+* {
+  box-sizing: border-box;
 }
 
-.app{
-  padding:20px;
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #0d1117;
+  color: #ffffff;
 }
 
-.add-task{
-  margin:20px 0;
+.app {
+  min-height: 100vh;
+  padding: 30px;
 }
 
-.add-task input{
-  padding:10px;
-  width:250px;
+/* Main Heading */
+
+h1 {
+  text-align: center;
+  margin-bottom: 30px;
+  font-weight: 700;
+  color: #ffffff;
 }
 
-.add-task button{
-  padding:10px 20px;
-  margin-left:10px;
+/* Add Task */
+
+.add-task {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 20px;
 }
 
-.board{
-  display:flex;
-  gap:20px;
+.add-task input,
+.add-task select,
+.search-bar input {
+  padding: 10px;
+  border: 1px solid #30363d;
+  border-radius: 6px;
+  background: #161b22;
+  color: #ffffff;
+  font-weight: 600;
 }
 
-.column{
-  flex:1;
-  background:white;
-  border-radius:8px;
-  padding:15px;
-  min-height:500px;
+.add-task input {
+  width: 300px;
 }
 
-.task-card{
-  background:#ececec;
-  padding:12px;
-  border-radius:8px;
-  margin-bottom:12px;
+.add-task input::placeholder,
+.search-bar input::placeholder {
+  color: #8b949e;
 }
 
-.buttons{
-  display:flex;
-  gap:8px;
-  margin-top:10px;
+.add-task button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  background: #238636;
+  color: white;
+  font-weight: bold;
 }
 
-button{
-  cursor:pointer;
+.add-task button:hover {
+  background: #2ea043;
+}
+
+/* Search */
+
+.search-bar {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 30px;
+}
+
+.search-bar input {
+  width: 400px;
+}
+
+/* Board */
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+/* Columns */
+
+.column {
+  min-height: 500px;
+  padding: 20px;
+  background: #161b22;
+  border: 1px solid #30363d;
+  border-radius: 10px;
+  transition: 0.2s;
+}
+
+.column-over {
+  border: 2px dashed #58a6ff;
+}
+
+.column h2 {
+  text-align: center;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+/* Task List */
+
+.task-list {
+  min-height: 400px;
+}
+
+/* Task Card */
+
+.task-card {
+  padding: 15px;
+  margin-bottom: 15px;
+  background: #21262d;
+  border: 1px solid #30363d;
+  border-radius: 8px;
+  cursor: grab;
+  color: #ffffff;
+}
+
+.task-card:active {
+  cursor: grabbing;
+}
+
+.task-card h3 {
+  color: #ffffff;
+  font-weight: 700;
+  cursor: text;
+}
+
+/* Inline Editing Input */
+
+.task-card input {
+  width: 100%;
+  padding: 8px;
+  font-size: 16px;
+  background: #0d1117;
+  color: #ffffff;
+  border: 1px solid #58a6ff;
+  border-radius: 5px;
+  font-weight: 600;
+}
+
+/* Priority Borders */
+
+.priority-high {
+  border-left: 6px solid #f85149;
+}
+
+.priority-medium {
+  border-left: 6px solid #d29922;
+}
+
+.priority-low {
+  border-left: 6px solid #3fb950;
+}
+
+/* Task Footer */
+
+.task-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 15px;
+}
+
+.priority-label {
+  color: #ffffff;
+  font-weight: bold;
+}
+
+.task-footer button {
+  border: 1px solid #30363d;
+  padding: 6px 10px;
+  border-radius: 5px;
+  cursor: pointer;
+  background: #21262d;
+  color: #ffffff;
+  font-weight: bold;
+}
+
+.task-footer button:hover {
+  background: #30363d;
+}
+
+/* Empty Column Message */
+
+.empty-message {
+  text-align: center;
+  color: #8b949e;
+  font-weight: bold;
 }

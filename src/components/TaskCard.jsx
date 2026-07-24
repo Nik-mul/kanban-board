@@ -1,63 +1,125 @@
-// Ye har task pe ek naya car return karega (task card layout)
+import { useState } from "react";
+import { useDraggable } from "@dnd-kit/core";
 
 function TaskCard({
   task,
+  updateTask,
   deleteTask,
-  moveTask,
 }) {
+  const [
+    isEditing,
+    setIsEditing,
+  ] = useState(false);
+
+  const [
+    title,
+    setTitle,
+  ] = useState(task.title);
+
+  const {
+    attributes,
+    listeners,
+    setNodeRef,
+    transform,
+  } = useDraggable({
+    id: task.id,
+  });
+
+  const style = transform
+    ? {
+        transform: `translate3d(
+          ${transform.x}px,
+          ${transform.y}px,
+          0
+        )`,
+      }
+    : undefined;
+
+  const handleSave = () => {
+    if (!title.trim()) return;
+
+    updateTask(task.id, {
+      title: title.trim(),
+    });
+
+    setIsEditing(false);
+  };
+
+  const handleCancel = () => {
+    setTitle(task.title);
+    setIsEditing(false);
+  };
+
   return (
-    <div className="task-card">
-      <p>{task.title}</p>
+    <div
+      ref={setNodeRef}
+      style={style}
+      className={`task-card priority-${task.priority.toLowerCase()}`}
+    >
 
-      <div className="buttons">
+      {isEditing ? (
 
-        {task.status === "todo" && (
-          <button
-            onClick={() =>
-              moveTask(task.id, "progress")
+        <input
+          autoFocus
+          value={title}
+          onChange={(event) =>
+            setTitle(event.target.value)
+          }
+          onBlur={handleSave}
+          onKeyDown={(event) => {
+
+            if (event.key === "Enter") {
+              handleSave();
             }
-          >
-            →
-          </button>
-        )}
 
-        {task.status === "progress" && (
-          <>
-            <button
-              onClick={() =>
-                moveTask(task.id, "todo")
-              }
-            >
-              ←
-            </button>
-
-            <button
-              onClick={() =>
-                moveTask(task.id, "done")
-              }
-            >
-              →
-            </button>
-          </>
-        )}
-
-        {task.status === "done" && (
-          <button
-            onClick={() =>
-              moveTask(task.id, "progress")
+            if (event.key === "Escape") {
+              handleCancel();
             }
-          >
-            ←
-          </button>
-        )}
+
+          }}
+        />
+
+      ) : (
+
+        <h3
+          onClick={() =>
+            setIsEditing(true)
+          }
+        >
+          {task.title}
+        </h3>
+
+      )}
+
+      <div className="task-footer">
+
+        <span className="priority-label">
+          {task.priority}
+        </span>
 
         <button
-          onClick={() => deleteTask(task.id)}
+          onClick={() =>
+            deleteTask(task.id)
+          }
         >
           Delete
         </button>
 
       </div>
+
+      {!isEditing && (
+
+        <div
+          className="drag-handle"
+          ref={setNodeRef}
+          {...listeners}
+          {...attributes}
+        >
+          Drag
+        </div>
+
+      )}
+
     </div>
   );
 }

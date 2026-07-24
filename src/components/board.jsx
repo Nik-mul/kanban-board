@@ -1,6 +1,10 @@
 import Column from "./Column";
 
-function Board({ tasks, deleteTask, moveTask }) {
+function Board({
+  tasks,
+  updateTask,
+  deleteTask,
+}) {
   return (
     <div className="board">
 
@@ -8,24 +12,24 @@ function Board({ tasks, deleteTask, moveTask }) {
         title="To Do"
         status="todo"
         tasks={tasks}
+        updateTask={updateTask}
         deleteTask={deleteTask}
-        moveTask={moveTask}
       />
 
       <Column
         title="In Progress"
         status="progress"
         tasks={tasks}
+        updateTask={updateTask}
         deleteTask={deleteTask}
-        moveTask={moveTask}
       />
 
       <Column
         title="Done"
         status="done"
         tasks={tasks}
+        updateTask={updateTask}
         deleteTask={deleteTask}
-        moveTask={moveTask}
       />
 
     </div>
