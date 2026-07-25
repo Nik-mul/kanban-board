@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { DndContext } from "@dnd-kit/core";
 
 import AddTask from "./components/AddTask";
-import Board from "./components/Board";
+import Board from "./components/board";
 import SearchBar from "./components/SearchBar";
 
 import "./App.css";
