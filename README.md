@@ -1,18 +1,81 @@
-# React + Vite
+# Kanban Board
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A simple Kanban board built with React to manage tasks and keep track of their progress.
 
-Currently, two official plugins are available:
+You can create tasks, edit them, delete them, search for specific tasks, and move them between different stages using drag and drop.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
 
-## React Compiler
+* Add new tasks
+* Edit existing tasks
+* Delete tasks
+* Search tasks using the search bar
+* Drag and drop tasks between columns using `@dnd-kit`
+* Organize tasks based on their current status
+* Set priorities
+* Save tasks using Local Storage
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+The board currently includes three stages:
 
-Note: This will impact Vite dev & build performances.
+* **To Do**
+* **In Progress**
+* **Done**
 
-## Expanding the Oxlint configuration
+## Tech Stack
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+* React
+* JavaScript
+* Vite
+* CSS
+* `@dnd-kit/core` for drag-and-drop functionality
+
+## Project Structure
+
+```text
+src/
+├── components/
+│   ├── AddTask.jsx
+│   ├── Board.jsx
+│   ├── Column.jsx
+│   ├── SearchBar.jsx
+│   └── TaskCard.jsx
+│
+├── App.jsx
+├── App.css
+└── main.jsx
+```
+```
+
+The app will be available on the local URL provided by Vite.
+
+## How It Works
+
+New tasks are added to the **To Do** column by default.
+
+As the task progresses, it can be moved to **In Progress** and then to **Done** using drag and drop.
+
+The search bar can be used to quickly find a specific task. Tasks can also be edited or deleted directly from the board.
+
+## Drag and Drop
+
+The project uses `@dnd-kit/core` to handle drag-and-drop interactions.
+
+This allows tasks to be moved smoothly between the different columns of the Kanban board.
+
+## Future Improvements
+
+Some features I plan to add in the future:
+
+* Add due dates
+* Add labels and tags
+* Add dark mode
+* Add user authentication
+* Add backend and database support
+* Add multiple Kanban boards
+
+## Author
+
+**Nikhil Multani**
+
+B.Sc. (Hons.) Computer Science & Data Analytics
+Indian Institute of Technology Patna
